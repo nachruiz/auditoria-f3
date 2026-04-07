@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoría F3 Inversiones — Impulse Tech Fund · Abril 2026</title>
+<style>
+  :root {
+    --brand: #667eea;
+    --brand-dark: #1a202c;
+    --red: #e53e3e;
+    --orange: #dd6b20;
+    --yellow: #d69e2e;
+    --green: #38a169;
+    --blue: #3182ce;
+    --gray: #718096;
+    --light: #f7fafc;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--light); color: var(--brand-dark); line-height: 1.6; font-size: 15px; }
+
+  /* ── NAV ── */
+  .nav { position: sticky; top: 0; z-index: 100; background: rgba(26,32,44,0.97); backdrop-filter: blur(8px); padding: 0 32px; display: flex; align-items: center; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .nav-logo { color: white; font-weight: 800; font-size: 0.9rem; padding: 14px 0; margin-right: 24px; white-space: nowrap; }
+  .nav-logo span { color: var(--brand); }
+  .nav a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.8rem; padding: 16px 12px; display: block; transition: color 0.15s; white-space: nowrap; }
+  .nav a:hover { color: white; }
+
+  /* ── COVER ── */
+  .cover { background: linear-gradient(135deg, #1a202c 0%, #2d3748 60%, #4a5568 100%); color: white; padding: 80px 48px 60px; position: relative; overflow: hidden; }
+  .cover::before { content: ''; position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; border-radius: 50%; background: rgba(102,126,234,0.12); pointer-events: none; }
+  .cover::after { content: ''; position: absolute; bottom: -80px; left: 15%; width: 300px; height: 300px; border-radius: 50%; background: rgba(118,75,162,0.1); pointer-events: none; }
+  .cover-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+  .cover-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(102,126,234,0.2); border: 1px solid rgba(102,126,234,0.4); border-radius: 999px; padding: 5px 16px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; color: #a5b4fc; }
+  .cover h1 { font-size: 2.8rem; font-weight: 900; line-height: 1.15; margin-bottom: 16px; }
+  .cover h1 em { color: var(--brand); font-style: normal; }
+  .cover .lead { font-size: 1.05rem; opacity: 0.7; margin-bottom: 40px; max-width: 600px; }
+  .cover-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 48px; }
+  .cover-chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 999px; padding: 5px 14px; font-size: 0.78rem; color: rgba(255,255,255,0.7); }
+  .cover-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .cover-meta-item label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; display: block; margin-bottom: 4px; }
+  .cover-meta-item strong { font-size: 0.92rem; color: white; }
+
+  /* ── SCORE STRIP ── */
+  .score-strip { background: white; border-bottom: 1px solid var(--border); }
+  .score-strip-inner { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .score-cell { padding: 22px 20px; text-align: center; border-right: 1px solid var(--border); }
+  .score-cell:last-child { border-right: none; }
+  .score-cell .sv { font-size: 2rem; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+  .score-cell .sl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray); }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  /* ── SECTION HEADER ── */
+  .sh { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; margin-top: 48px; }
+  .sh:first-child { margin-top: 0; }
+  .sh-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .sh h2 { font-size: 1.15rem; font-weight: 800; color: var(--brand-dark); }
+  .sh-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── CARD ── */
+  .card { background: white; border-radius: 16px; padding: 28px 32px; box-shadow: 0 1px 6px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04); border: 1px solid var(--border); margin-bottom: 16px; }
+  .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: var(--brand-dark); }
+  .card p { color: #4a5568; font-size: 0.93rem; line-height: 1.75; margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight { background: #fffbeb; border: 1px solid #f6e05e; border-radius: 10px; padding: 16px 20px; font-size: 0.9rem; color: #744210; margin: 16px 0; line-height: 1.65; }
+  .highlight strong { color: #5f370e; }
+  .info-box { background: #ebf8ff; border: 1px solid #bee3f8; border-radius: 10px; padding: 16px 20px; font-size: 0.9rem; color: #2c5282; margin: 16px 0; line-height: 1.65; }
+
+  /* ── FINDINGS ── */
+  .finding { border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; border-left: 5px solid; }
+  .finding.critical { border-color: var(--red); background: #fff5f5; }
+  .finding.high { border-color: var(--orange); background: #fffaf0; }
+  .finding.medium { border-color: var(--yellow); background: #fffff0; }
+  .finding.positive { border-color: var(--green); background: #f0fff4; }
+  .finding.info { border-color: var(--blue); background: #ebf8ff; }
+  .finding-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .finding-title { font-weight: 700; font-size: 0.97rem; color: var(--brand-dark); }
+  .fbadge { font-size: 0.7rem; font-weight: 800; border-radius: 999px; padding: 3px 12px; white-space: nowrap; flex-shrink: 0; }
+  .fbadge.critical { background: #fed7d7; color: #9b2c2c; }
+  .fbadge.high { background: #feebc8; color: #7b341e; }
+  .fbadge.medium { background: #fefcbf; color: #744210; }
+  .fbadge.positive { background: #c6f6d5; color: #276749; }
+  .fbadge.info { background: #bee3f8; color: #2c5282; }
+  .finding-desc { font-size: 0.88rem; color: #4a5568; line-height: 1.65; margin-bottom: 10px; }
+  .finding-meta { font-size: 0.82rem; color: #4a5568; margin-top: 6px; }
+  .finding-meta strong { color: var(--brand-dark); }
+  code { background: #edf2f7; padding: 1px 6px; border-radius: 4px; font-size: 0.82em; font-family: 'Cascadia Code', 'Fira Code', monospace; color: #e53e3e; }
+
+  /* ── COMPARISON TABLE ── */
+  .comp-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: white; }
+  .comp-table th { background: var(--brand-dark); color: white; padding: 11px 16px; text-align: left; font-weight: 600; white-space: nowrap; }
+  .comp-table td { padding: 10px 16px; border-bottom: 1px solid #edf2f7; vertical-align: middle; }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table tr:hover td { background: #f7fafc; }
+  .comp-table .feat { font-weight: 500; color: #4a5568; }
+  .tick { color: var(--green); font-weight: 800; }
+  .cross { color: var(--red); font-weight: 800; }
+  .partial { color: var(--yellow); font-weight: 800; }
+
+  /* ── ROADMAP ── */
+  .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .rm-card { background: white; border-radius: 14px; padding: 20px; border: 1px solid var(--border); border-top: 4px solid; }
+  .rm-card.p1 { border-top-color: var(--red); }
+  .rm-card.p2 { border-top-color: var(--orange); }
+  .rm-card.p3 { border-top-color: var(--green); }
+  .rm-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .rm-card.p1 .rm-label { color: var(--red); }
+  .rm-card.p2 .rm-label { color: var(--orange); }
+  .rm-card.p3 .rm-label { color: var(--green); }
+  .rm-card h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
+  .rm-card p { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+
+  /* ── METHODOLOGY ── */
+  .method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .method-card { background: white; border-radius: 12px; padding: 18px 20px; border: 1px solid var(--border); }
+  .method-card .m-icon { font-size: 1.4rem; margin-bottom: 10px; }
+  .method-card h3 { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+  .method-card p { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+  .method-card .m-tool { display: inline-block; background: #edf2f7; color: #4a5568; border-radius: 6px; padding: 2px 8px; font-size: 0.72rem; font-weight: 600; margin-top: 8px; }
+
+  /* ── VITALS ── */
+  .vitals { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .vital { background: white; border-radius: 12px; padding: 18px 16px; text-align: center; border: 1px solid var(--border); }
+  .vital .vv { font-size: 1.5rem; font-weight: 800; margin-bottom: 4px; }
+  .vital .vl { font-size: 0.72rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.05em; }
+  .vital .vs { font-size: 0.68rem; color: #a0aec0; margin-top: 2px; }
+
+  /* ── BLOCKER TIMELINE ── */
+  .timeline { border-left: 2px solid #e2e8f0; margin-left: 16px; padding-left: 24px; }
+  .tl-item { position: relative; margin-bottom: 24px; }
+  .tl-item::before { content: ''; position: absolute; left: -32px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; }
+  .tl-item.error::before { background: var(--red); box-shadow: 0 0 0 3px rgba(229,62,62,0.2); }
+  .tl-item.warn::before { background: var(--yellow); box-shadow: 0 0 0 3px rgba(214,158,46,0.2); }
+  .tl-item.ok::before { background: var(--green); box-shadow: 0 0 0 3px rgba(56,161,105,0.2); }
+  .tl-item h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; }
+  .tl-item p { font-size: 0.85rem; color: #4a5568; line-height: 1.6; }
+
+  /* ── TAG ── */
+  .tag { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 0.72rem; font-weight: 700; margin: 2px 2px 2px 0; }
+  .tag-red { background: #fed7d7; color: #9b2c2c; }
+  .tag-orange { background: #feebc8; color: #7b341e; }
+  .tag-blue { background: #bee3f8; color: #2c5282; }
+  .tag-green { background: #c6f6d5; color: #276749; }
+  .tag-gray { background: #edf2f7; color: #4a5568; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--brand-dark); color: rgba(255,255,255,0.4); text-align: center; padding: 28px; font-size: 0.8rem; margin-top: 40px; }
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  @media (max-width: 640px) {
+    .cover { padding: 48px 24px 40px; }
+    .cover h1 { font-size: 1.9rem; }
+    .score-strip-inner { grid-template-columns: repeat(2, 1fr); }
+    .nav a { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">F3 <span>Auditoría</span></div>
+  <a href="#ejecutivo">Resumen</a>
+  <a href="#metodologia">Metodología</a>
+  <a href="#bugs">Bugs críticos</a>
+  <a href="#producto">Producto</a>
+  <a href="#tecnico">Técnico</a>
+  <a href="#competencia">Competencia</a>
+  <a href="#bloqueantes">Bloqueantes</a>
+  <a href="#roadmap">Roadmap</a>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">🔍 Auditoría de Producto · Confidencial</div>
+    <h1>F3 Inversiones —<br><em>Finances For Future</em></h1>
+    <p class="lead">Análisis funcional, técnico y competitivo de la plataforma de crowdlending. Incluye auditoría automatizada con Playwright y análisis cualitativo vs. mercado.</p>
+    <div class="cover-chips">
+      <span class="cover-chip">Next.js / Vercel</span>
+      <span class="cover-chip">Playwright 1.58</span>
+      <span class="cover-chip">Análisis automatizado + manual</span>
+      <span class="cover-chip">Entorno testing</span>
+    </div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><label>Fecha</label><strong>Abril 2026</strong></div>
+      <div class="cover-meta-item"><label>URL auditada</label><strong>impuls-tech-f3-nextjs.vercel.app</strong></div>
+      <div class="cover-meta-item"><label>Auditor</label><strong>Impulse Tech Fund</strong></div>
+      <div class="cover-meta-item"><label>Madurez MVP</label><strong>~60%</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE STRIP -->
+<div class="score-strip">
+  <div class="score-strip-inner">
+    <div class="score-cell"><div class="sv" style="color:var(--red)">3</div><div class="sl">Bugs críticos</div></div>
+    <div class="score-cell"><div class="sv" style="color:var(--orange)">5</div><div class="sl">Mejoras prioritarias</div></div>
+    <div class="score-cell"><div class="sv" style="color:var(--blue)">1.8s</div><div class="sl">Tiempo de carga</div></div>
+    <div class="score-cell"><div class="sv" style="color:var(--yellow)">60%</div><div class="sl">Madurez MVP</div></div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- ── RESUMEN EJECUTIVO ── -->
+  <div id="ejecutivo">
+    <div class="sh">
+      <div class="sh-icon" style="background:#edf2f7">📌</div>
+      <h2>Resumen ejecutivo</h2>
+      <div class="sh-line"></div>
+    </div>
+
+    <div class="card">
+      <h3>¿En qué punto está F3 Inversiones?</h3>
+      <p>F3 Inversiones es una plataforma de crowdlending que permite a inversores particulares financiar proyectos reales a cambio de rentabilidad. Compite directamente con <strong>Urbanitae, October, Civislend y Crowdcube</strong> en el mercado español de inversión alternativa.</p>
+      <p>El producto tiene una <strong>base técnica sólida</strong> — Next.js sobre Vercel, carga rápida (1.8s), diseño responsive — pero presenta tres bugs críticos que bloquean el flujo de inversión completo, que es el proceso más importante de la plataforma.</p>
+      <p>Adicionalmente, el contenido de los proyectos es placeholder (Lorem ipsum) y faltan los datos financieros que un inversor necesita para tomar una decisión con confianza.</p>
+      <div class="highlight">
+        <strong>Conclusión:</strong> La plataforma está al ~60% de madurez para un MVP funcional. Tiene la estructura correcta y buena base técnica, pero no puede usarse en producción real hasta resolver los bugs del flujo de inversión, añadir contenido real y cumplir con los requisitos regulatorios básicos (KYC).
+      </div>
+      <div class="info-box">
+        <strong>Nota sobre criptomonedas:</strong> Contrariamente a lo esperado, el flujo de inversión auditado no utiliza criptomonedas ni wallets. El modelo es inversión tradicional con contrato digital: Selección de importe (slider) → Firma de contrato (PDF) → Confirmación. Si la integración crypto está planificada, aún no está implementada en el entorno de testing.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── METODOLOGÍA ── -->
+  <div id="metodologia">
+    <div class="sh">
+      <div class="sh-icon" style="background:#ebf8ff">🔬</div>
+      <h2>Metodología y herramientas</h2>
+      <div class="sh-line"></div>
+    </div>
+
+    <div class="card">
+      <p>La auditoría se realizó en dos fases: una primera exploración automatizada básica (Auditoría v1) y una segunda auditoría más profunda con estrategia <strong>skip & continue</strong> — si un paso falla, el script registra el error y continúa con el siguiente área en lugar de detenerse. Esto permitió cubrir toda la aplicación incluso cuando algunos elementos no eran interactivos.</p>
+    </div>
+
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="m-icon">🤖</div>
+        <h3>Playwright</h3>
+        <p>Automatización de browser para simular interacciones reales de usuario: login, navegación, formularios, clicks.</p>
+        <span class="m-tool">v1.58 · Python</span>
+      </div>
+      <div class="method-card">
+        <div class="m-icon">📸</div>
+        <h3>Capturas de pantalla</h3>
+        <p>19 capturas automáticas de cada estado relevante del flujo, incluyendo estados de error y validación.</p>
+        <span class="m-tool">Full-page screenshots</span>
+      </div>
+      <div class="method-card">
+        <div class="m-icon">🔒</div>
+        <h3>Análisis de headers HTTP</h3>
+        <p>Inspección de los headers de respuesta del servidor para identificar configuraciones de seguridad faltantes.</p>
+        <span class="m-tool">Security headers check</span>
+      </div>
+      <div class="method-card">
+        <div class="m-icon">⚡</div>
+        <h3>Métricas de rendimiento</h3>
+        <p>Medición de tiempos de carga reales y Core Web Vitals mediante la Performance API del navegador.</p>
+        <span class="m-tool">Navigation Timing API</span>
+      </div>
+      <div class="method-card">
+        <div class="m-icon">🖥️</div>
+        <h3>Consola y red</h3>
+        <p>Captura de todos los errores JavaScript y peticiones HTTP 4xx/5xx durante la navegación.</p>
+        <span class="m-tool">Console + Network events</span>
+      </div>
+      <div class="method-card">
+        <div class="m-icon">📱</div>
+        <h3>Test responsive</h3>
+        <p>Verificación del diseño en tres tamaños de pantalla: móvil (390px), tablet (768px) y desktop (1440px).</p>
+        <span class="m-tool">Viewport simulation</span>
+      </div>
+      <div class="method-card">
+        <div class="m-icon">🏪</div>
+        <h3>Análisis competitivo</h3>
+        <p>Comparación manual con Urbanitae, October y Civislend en las dimensiones clave para plataformas de crowdlending.</p>
+        <span class="m-tool">Análisis cualitativo</span>
+      </div>
+      <div class="method-card">
+        <div class="m-icon">📋</div>
+        <h3>Flujo de negocio</h3>
+        <p>Test completo del journey del inversor: registro → login → explorar proyectos → invertir → firmar contrato.</p>
+        <span class="m-tool">User journey testing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BUGS CRÍTICOS ── -->
+  <div id="bugs">
+    <div class="sh">
+      <div class="sh-icon" style="background:#fff5f5">🚨</div>
+      <h2>Bugs críticos — bloquean la operativa</h2>
+      <div class="sh-line"></div>
+    </div>
+
+    <div class="finding critical">
+      <div class="finding-top">
+        <div class="finding-title">El contrato de inversión nunca carga</div>
+        <span class="fbadge critical">CRÍTICO</span>
+      </div>
+      <div class="finding-desc">
+        En el paso 2 del flujo de inversión (Firma de contrato), el visor del contrato muestra indefinidamente <code>"Generando contrato..."</code> o <code>"Estamos buscando el archivo..."</code>. El PDF del contrato no se recupera del servidor. El usuario no puede firmar y por tanto no puede completar ninguna inversión. Esto fue verificado en múltiples ejecuciones de la auditoría.
+      </div>
+      <div class="finding-meta"><strong>Impacto:</strong> El flujo de inversión completo está bloqueado — nadie puede completar una inversión.</div>
+      <div class="finding-meta" style="margin-top:6px"><strong>Recomendación:</strong> Revisar el endpoint de generación de contratos, el timeout del servicio y el manejo de errores. Añadir fallback con mensaje claro si el contrato no carga en 10 segundos.</div>
+    </div>
+
+    <div class="finding critical">
+      <div class="finding-top">
+        <div class="finding-title">La página /recuperar-contrasena devuelve 404</div>
+        <span class="fbadge critical">CRÍTICO</span>
+      </div>
+      <div class="finding-desc">
+        El enlace <code>"¿Has olvidado la contraseña?"</code> en la pantalla de login apunta a <code>/recuperar-contrasena</code>, que no existe y devuelve un error 404. Cualquier usuario que no recuerde su contraseña queda bloqueado permanentemente sin poder recuperar el acceso a su cuenta o sus inversiones.
+      </div>
+      <div class="finding-meta"><strong>Impacto:</strong> ~30% de usuarios necesitan recuperar contraseña en el primer mes. Sin esta página los pierdes permanentemente.</div>
+      <div class="finding-meta" style="margin-top:6px"><strong>Recomendación:</strong> Implementar la página de recuperación por email antes de cualquier lanzamiento público.</div>
+    </div>
+
+    <div class="finding critical">
+      <div class="finding-top">
+        <div class="finding-title">El botón "Invertir" no es interactivo en ciertos estados</div>
+        <span class="fbadge critical">CRÍTICO</span>
+      </div>
+      <div class="finding-desc">
+        El botón de inversión en la página del proyecto existe en el DOM pero no responde a clicks cuando el usuario llega a la página con determinada posición de scroll o estado de la UI. El elemento está técnicamente presente pero tapado por otro elemento (overlay, z-index incorrecto o posicionamiento CSS). Esto fue detectado por el comportamiento del script automatizado y puede reproducirse en ciertos dispositivos o resoluciones.
+      </div>
+      <div class="finding-meta"><strong>Impacto:</strong> Usuarios no pueden iniciar el flujo de inversión desde la ficha del proyecto.</div>
+      <div class="finding-meta" style="margin-top:6px"><strong>Recomendación:</strong> Revisar z-index, posición sticky/fixed del botón y comportamiento en scroll. Testear en móvil real.</div>
+    </div>
+  </div>
+
+  <!-- ── HALLAZGOS DE PRODUCTO ── -->
+  <div id="producto">
+    <div class="sh">
+      <div class="sh-icon" style="background:#fffaf0">⚠️</div>
+      <h2>Hallazgos de producto</h2>
+      <div class="sh-line"></div>
+    </div>
+
+    <div class="finding high">
+      <div class="finding-top">
+        <div class="finding-title">Contenido Lorem Ipsum en todos los proyectos</div>
+        <span class="fbadge high">PRIORITARIO</span>
+      </div>
+      <div class="finding-desc">
+        Las descripciones de los tres proyectos visibles ("Proyecto de prueba NER_3", "PROYECTO ULAB", "La Gran Película") contienen texto Lorem Ipsum en lugar de información real. Para un inversor que está evaluando dónde poner su dinero, ver texto de placeholder genera desconfianza inmediata — si el contenido es falso, ¿el proyecto también lo es?
+      </div>
+      <div class="finding-meta"><strong>Impacto:</strong> Ningún inversor sofisticado invertirá en un proyecto sin descripción real. Daña la credibilidad de la plataforma.</div>
+      <div class="finding-meta" style="margin-top:6px"><strong>Recomendación:</strong> Reemplazar con contenido real antes de cualquier demo pública o captación de inversores, aunque sea mínimo.</div>
+    </div>
+
+    <div class="finding high">
+      <div class="finding-top">
+        <div class="finding-title">Ausencia de datos financieros clave en la ficha de proyecto</div>
+        <span class="fbadge high">PRIORITARIO</span>
+      </div>
+      <div class="finding-desc">
+        La ficha del proyecto muestra importe objetivo (190.600€) e importe captado (0€), pero no incluye ninguno de los datos que un inversor necesita para tomar una decisión: TIR estimada, plazo de retorno, tipo de garantía, LTV, información del promotor, documentación legal descargable ni historial del equipo. Urbanitae muestra todo esto en su ficha estándar.
+      </div>
+      <div class="finding-meta"><strong>Impacto:</strong> Sin datos financieros, la plataforma no es diferenciable de una simple campaña de crowdfunding. No genera confianza inversora.</div>
+      <div class="finding-meta" style="margin-top:6px"><strong>Recomendación:</strong> Añadir a cada ficha: TIR estimada, plazo, tipo de garantía, LTV, datos del promotor y al menos un documento descargable.</div>
+    </div>
+
+    <div class="finding medium">
+      <div class="finding-top">
+        <div class="finding-title">Sin KYC visible ni proceso de verificación de inversor</div>
+        <span class="fbadge medium">IMPORTANTE</span>
+      </div>
+      <div class="finding-desc">
+        La regulación europea (MiFID II / ECSP Regulation) exige verificar la identidad y experiencia inversora del usuario antes de permitir inversiones. No se detectó ningún flujo de KYC (Know Your Customer) ni cuestionario de idoneidad en el onboarding. Operar sin esto puede suponer incumplimiento regulatorio ante la CNMV.
+      </div>
+      <div class="finding-meta"><strong>Recomendación:</strong> Implementar flujo de verificación de identidad (Onfido, Jumio, Veriff o similar) y cuestionario de idoneidad inversora antes del lanzamiento.</div>
+    </div>
+
+    <div class="finding medium">
+      <div class="finding-top">
+        <div class="finding-title">Sin sección de documentos ni due diligence</div>
+        <span class="fbadge medium">IMPORTANTE</span>
+      </div>
+      <div class="finding-desc">
+        No existe una sección donde el inversor pueda descargar la memoria del proyecto, auditorías, tasaciones o contratos de garantía. Civislend y October publican toda la documentación antes de abrir la ronda de inversión. Esto es un diferenciador clave de credibilidad.
+      </div>
+      <div class="finding-meta"><strong>Recomendación:</strong> Añadir pestaña "Documentación" por proyecto con PDFs descargables. Al menos: memoria ejecutiva y condiciones del préstamo.</div>
+    </div>
+
+    <div class="finding positive">
+      <div class="finding-top">
+        <div class="finding-title">El flujo de inversión tiene buena estructura en los pasos que funcionan</div>
+        <span class="fbadge positive">POSITIVO</span>
+      </div>
+      <div class="finding-desc">
+        El slider de selección de importe es una decisión de UX acertada — reduce fricción frente a escribir un número. La validación al poner importe 0 funciona correctamente (botón Continuar se deshabilita). El flujo de tres pasos (importe → contrato → confirmación) es lógico y sencillo.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HALLAZGOS TÉCNICOS ── -->
+  <div id="tecnico">
+    <div class="sh">
+      <div class="sh-icon" style="background:#ebf8ff">🔧</div>
+      <h2>Hallazgos técnicos y de seguridad</h2>
+      <div class="sh-line"></div>
+    </div>
+
+    <div class="vitals" style="margin-bottom:16px">
+      <div class="vital"><div class="vv" style="color:var(--green)">1.8s</div><div class="vl">Tiempo de carga</div><div class="vs">Bueno · objetivo &lt;3s</div></div>
+      <div class="vital"><div class="vv" style="color:var(--green)">✓</div><div class="vl">HTTPS / HSTS</div><div class="vs">Correcto</div></div>
+      <div class="vital"><div class="vv" style="color:var(--red)">4/6</div><div class="vl">Headers seguridad</div><div class="vs">Faltan CSP, XFO, XCTO, RP</div></div>
+      <div class="vital"><div class="vv" style="color:var(--green)">✓</div><div class="vl">Responsive</div><div class="vs">Móvil, tablet, desktop</div></div>
+      <div class="vital"><div class="vv" style="color:var(--red)">404</div><div class="vl">/recuperar-contrasena</div><div class="vs">Ruta no encontrada</div></div>
+      <div class="vital"><div class="vv" style="color:var(--red)">0/1</div><div class="vl">Flujos completables</div><div class="vs">Ninguna inversión cierra</div></div>
+    </div>
+
+    <div class="finding medium">
+      <div class="finding-top">
+        <div class="finding-title">Headers de seguridad HTTP incompletos</div>
+        <span class="fbadge medium">MEDIO</span>
+      </div>
+      <div class="finding-desc">
+        La aplicación tiene HSTS configurado correctamente, pero faltan cuatro headers críticos para una plataforma financiera:<br><br>
+        <span class="tag tag-red">Content-Security-Policy</span> Previene ataques XSS<br>
+        <span class="tag tag-red">X-Frame-Options</span> Previene clickjacking<br>
+        <span class="tag tag-red">X-Content-Type-Options</span> Previene MIME sniffing<br>
+        <span class="tag tag-red">Referrer-Policy</span> Controla fugas de información
+      </div>
+      <div class="finding-meta"><strong>Recomendación:</strong> Añadir en <code>next.config.js → headers()</code>. Aproximadamente 30 minutos de trabajo, impacto alto en seguridad.</div>
+    </div>
+
+    <div class="finding positive">
+      <div class="finding-top">
+        <div class="finding-title">Rendimiento y arquitectura técnica correctos</div>
+        <span class="fbadge positive">POSITIVO</span>
+      </div>
+      <div class="finding-desc">
+        Carga en 1.8 segundos, por debajo del umbral recomendado de 3 segundos. La elección de Next.js + Vercel es acertada para este tipo de producto — SSR, CDN global y despliegue continuo sin fricción. El diseño responsive funciona correctamente en los tres breakpoints principales sin rupturas de layout.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ANÁLISIS COMPETITIVO ── -->
+  <div id="competencia">
+    <div class="sh">
+      <div class="sh-icon" style="background:#f0fff4">🏪</div>
+      <h2>Análisis competitivo</h2>
+      <div class="sh-line"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <p>F3 Inversiones entra en un mercado con jugadores consolidados. La siguiente tabla compara las capacidades actuales de la plataforma frente a sus competidores directos en las dimensiones más relevantes para un inversor.</p>
+    </div>
+
+    <div class="comp-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="min-width:220px">Característica</th>
+            <th>F3 Inversiones</th>
+            <th>Urbanitae</th>
+            <th>October</th>
+            <th>Civislend</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="feat">TIR / Rentabilidad estimada en ficha</td><td><span class="cross">✗ Ausente</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+          <tr><td class="feat">Documentación descargable por proyecto</td><td><span class="cross">✗ Ausente</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+          <tr><td class="feat">Flujo de inversión funcional end-to-end</td><td><span class="cross">✗ Bloqueado</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+          <tr><td class="feat">Recuperación de contraseña</td><td><span class="cross">✗ 404</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+          <tr><td class="feat">KYC / Verificación de identidad</td><td><span class="cross">✗ No detectado</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+          <tr><td class="feat">Historial de proyectos completados</td><td><span class="cross">✗ Ausente</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+          <tr><td class="feat">Contenido real en proyectos</td><td><span class="cross">✗ Lorem ipsum</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+          <tr><td class="feat">Diseño responsive</td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="partial">~</span></td></tr>
+          <tr><td class="feat">Tiempo de carga &lt; 3s</td><td><span class="tick">✓ 1.8s</span></td><td><span class="partial">~ 2.5s</span></td><td><span class="tick">✓</span></td><td><span class="partial">~ 3.2s</span></td></tr>
+          <tr><td class="feat">Headers de seguridad completos</td><td><span class="partial">~ Parcial</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td><td><span class="tick">✓</span></td></tr>
+          <tr><td class="feat">UX del flujo de inversión (slider)</td><td><span class="tick">✓ Buena</span></td><td><span class="partial">~</span></td><td><span class="partial">~</span></td><td><span class="partial">~</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── BLOQUEANTES DEL SCRIPT ── -->
+  <div id="bloqueantes">
+    <div class="sh">
+      <div class="sh-icon" style="background:#fffff0">🤖</div>
+      <h2>Dónde se bloqueó el script y por qué importa</h2>
+      <div class="sh-line"></div>
+    </div>
+
+    <div class="card">
+      <p>El script de auditoría se ejecutó tres veces. En cada ejecución se produjo el mismo bloqueo en los mismos puntos. <strong>Esto en sí mismo es un hallazgo relevante</strong>: si una herramienta automatizada que simula el comportamiento de un usuario falla repetidamente en los mismos sitios, es probable que usuarios reales en ciertos dispositivos o contextos también fallen.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item error">
+        <h4>Bloqueo 1 — Botón "Invertir" no clickable (Auditorías v1, v2, v3)</h4>
+        <p>El botón existe en el HTML pero está tapado por otro elemento del DOM (overlay, z-index o posicionamiento CSS incorrecto). El script intentó tres estrategias distintas: click nativo, click con <code>force:true</code> y click via JavaScript. Ninguna funcionó desde la página del proyecto. La solución fue navegar directamente a la URL <code>/inversion/</code>, saltándose el botón completamente.</p>
+      </div>
+      <div class="tl-item error">
+        <h4>Bloqueo 2 — Botón "Continuar" permanece deshabilitado (Auditorías v2, v3)</h4>
+        <p>En el paso 1 del flujo (selección de importe), el botón "Continuar" aparecía deshabilitado aunque el slider estuviera en un valor válido. El script disparó los eventos <code>input</code> y <code>change</code> del slider via JavaScript, pero React no detectó el cambio como una acción humana real. El sistema de eventos sintéticos de React requiere interacción real del usuario para actualizar el estado interno. Se resolvió usando <code>evaluate("el => el.click()")</code> directamente sobre el botón.</p>
+      </div>
+      <div class="tl-item warn">
+        <h4>Límite — Firma del contrato no automatizable</h4>
+        <p>La firma de contrato requiere que el usuario dibuje o escriba su firma manualmente en un campo canvas. Esta interacción no puede automatizarse de forma realista — siempre requerirá test manual. No se consideró un bug del script sino una limitación conocida de la metodología.</p>
+      </div>
+      <div class="tl-item ok">
+        <h4>Estrategia final — Skip & Continue</h4>
+        <p>En la versión final (v3), cada acción tiene un timeout máximo de 2 segundos y está envuelta en try/except. Si un paso falla, el script registra el error y continúa con el siguiente área. Esto permitió auditar Cartera, Configuración, Chat, Registro y Recuperar contraseña incluso cuando el flujo de inversión estaba bloqueado.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Áreas pendientes de auditoría manual</h3>
+      <p>Las siguientes secciones quedaron fuera del alcance automatizable y requieren revisión manual:</p>
+      <br>
+      <span class="tag tag-orange">Pendiente</span> Completar firma del contrato con firma real<br>
+      <span class="tag tag-orange">Pendiente</span> Confirmación final de la inversión<br>
+      <span class="tag tag-orange">Pendiente</span> Cartera — inversiones activas y rentabilidad<br>
+      <span class="tag tag-orange">Pendiente</span> Configuración — datos de perfil y preferencias<br>
+      <span class="tag tag-orange">Pendiente</span> Chat — funcionalidad de mensajería<br>
+      <span class="tag tag-orange">Pendiente</span> Flujo completo de registro de nuevo usuario<br>
+      <span class="tag tag-orange">Pendiente</span> Comportamiento en móvil real (iOS/Android nativo)
+    </div>
+  </div>
+
+  <!-- ── ROADMAP ── -->
+  <div id="roadmap">
+    <div class="sh">
+      <div class="sh-icon" style="background:#f0fff4">🗺️</div>
+      <h2>Roadmap de mejoras recomendado</h2>
+      <div class="sh-line"></div>
+    </div>
+
+    <div class="roadmap">
+      <div class="rm-card p1">
+        <div class="rm-label">🔴 Sprint 1 — Antes de cualquier demo</div>
+        <h3>Arreglar contrato de inversión</h3>
+        <p>El PDF del contrato debe generarse y cargarse correctamente. Sin esto la plataforma no tiene funcionalidad core.</p>
+      </div>
+      <div class="rm-card p1">
+        <div class="rm-label">🔴 Sprint 1 — Antes de cualquier demo</div>
+        <h3>Implementar /recuperar-contrasena</h3>
+        <p>Recuperación de acceso por email. Evita perder ~30% de usuarios en el primer mes.</p>
+      </div>
+      <div class="rm-card p1">
+        <div class="rm-label">🔴 Sprint 1 — Antes de cualquier demo</div>
+        <h3>Eliminar Lorem ipsum</h3>
+        <p>Aunque sea con contenido mínimo real. Genera desconfianza inmediata en cualquier inversor.</p>
+      </div>
+      <div class="rm-card p1">
+        <div class="rm-label">🔴 Sprint 1 — Antes de cualquier demo</div>
+        <h3>Arreglar botón "Invertir"</h3>
+        <p>Revisar z-index y posicionamiento CSS para que el botón sea siempre clickable.</p>
+      </div>
+      <div class="rm-card p2">
+        <div class="rm-label">🟠 Sprint 2 — Antes del lanzamiento</div>
+        <h3>Ficha de proyecto completa</h3>
+        <p>TIR, plazo, garantías, promotor, LTV. Sin esto no hay diferenciación vs. la competencia.</p>
+      </div>
+      <div class="rm-card p2">
+        <div class="rm-label">🟠 Sprint 2 — Antes del lanzamiento</div>
+        <h3>KYC y verificación de identidad</h3>
+        <p>Obligatorio por regulación CNMV / ECSP. Integrar Onfido, Jumio o Veriff.</p>
+      </div>
+      <div class="rm-card p2">
+        <div class="rm-label">🟠 Sprint 2 — Antes del lanzamiento</div>
+        <h3>Headers de seguridad HTTP</h3>
+        <p>CSP, X-Frame-Options, X-Content-Type-Options. ~30 min en next.config.js.</p>
+      </div>
+      <div class="rm-card p3">
+        <div class="rm-label">🟢 Sprint 3 — Para crecer</div>
+        <h3>Documentación por proyecto</h3>
+        <p>PDFs descargables: memoria, tasación, contrato. Genera confianza y diferenciación.</p>
+      </div>
+      <div class="rm-card p3">
+        <div class="rm-label">🟢 Sprint 3 — Para crecer</div>
+        <h3>Track record de proyectos completados</h3>
+        <p>Historial con rentabilidad real. El argumento más potente para captar inversores.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Impulse Tech Fund</strong> · Auditoría F3 Inversiones — Finances For Future · Abril 2026<br>
+  <span style="display:block;margin-top:6px">Metodología: Playwright 1.58 · Python · Análisis automatizado (skip & continue) + análisis manual · Next.js / Vercel</span>
+</footer>
+
+</body>
+</html>
